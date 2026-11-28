@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks } from "lucide-react";
+import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes } from "lucide-react";
 import type { GalleryImage } from "@/components/CaseStudyGallery";
 
 export interface DesignStrategyStep {
@@ -1924,6 +1924,127 @@ const allProjects: Project[] = [
         src: "/case-studies/screenshots/aemora-figma-to-aem-dialogs/03-markup.jpg",
         alt: "Aemora Markup tab showing generated HTL for the Card component with copy and download buttons",
         caption: "Generated HTL for the same Card, alongside CSS, a Sling Model and the component definition.",
+      },
+    ],
+  },
+  {
+    slug: "vizora-universal-visualisation",
+    title: "Vizora — Universal Visualisation Platform",
+    category: "Side Projects",
+    subcategory: "Tools",
+    industry: "Productivity / Data Visualisation",
+    role: "Designer & Builder",
+    timeline: "Nov 2026",
+    icon: Shapes,
+    description: "A local-first workspace that turns pasted text and spreadsheet data into flowcharts, mind maps, timelines, charts and dashboards, all fully editable and exportable, with nothing leaving the browser.",
+    impact: "Replaced the choice between a heavy diagramming tool and a throwaway chart with one private workspace where generated output is always editable, nothing is lost, and every claim on the marketing site matches what is built.",
+    tags: ["Data Visualisation", "Local-first"],
+    liveUrl: "https://getvizora.vercel.app/",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "React Flow", "Apache ECharts", "IndexedDB", "Zod", "Vitest", "axe", "Claude Code", "Vercel"],
+    context:
+      "People who need to show something clearly usually start with notes, an outline or a spreadsheet. The options are a diagramming tool that takes time to learn, a charting tool that wants an account, or a screenshot of a table. Vizora set out to turn that raw material into something clear without a sign-up, and without sending the data anywhere.",
+    challenge:
+      "One product had to cover diagrams and data, generate a first draft from plain input without AI, keep the person in control of every result, and protect their work in a place where the browser is the only database, all while saying plainly what was and was not built.",
+    research: {
+      methods: ["Review of diagramming, charting and dashboard tools to see where each forces an account, a learning curve or a lock-in", "Study of the shapes real input arrives in: outlines, indented lists, pasted cells and spreadsheets with messy numbers and dates", "Reading of browser storage, file validation and export behaviour to decide what could be promised about data safety"],
+      summary:
+        "Found that most people already have the content and only lack the structure. A fixed set of reading rules turns an indented outline or a column of dates into a sound first draft, so the design effort belongs in editing and recovery rather than in clever generation.",
+    },
+    insights: [
+      {
+        title: "A first draft is only useful if it can be changed",
+        description: "Generated output that is hard to edit gets thrown away. Making every diagram and chart a normal, editable document, with the same actions available from the keyboard, is what makes the draft worth starting from.",
+      },
+      {
+        title: "Local-first makes losing work the biggest risk",
+        description: "With no server copy, a closed tab or a second window can cost someone their work. Autosave with a visible status, a pause when two tabs disagree, and imports that never overwrite became core features, not extras.",
+      },
+      {
+        title: "Saying what is not built builds trust",
+        description: "Every capability is labelled available, in development or planned, and the site's tests fail if an unbuilt feature is marked available. The page admits what has not yet been checked in a real browser.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Keep the stored document separate from how it is drawn",
+        body: "Saved every visualisation in one renderer-independent format with a version number, so the drawing libraries can change without breaking anyone's saved work, and newer files are refused rather than downgraded.",
+      },
+      {
+        heading: "Read the text by rules, and say what was missed",
+        body: "Built the diagram and data readers as fixed, repeatable rules rather than AI, with each chart recommendation naming the columns behind it and each exclusion reported, so the same input gives the same result.",
+      },
+      {
+        heading: "Make the keyboard do everything the pointer can",
+        body: "Added an Inspector that edits anything on the canvas, shortcuts for undo, panels and full screen, and a live status announced to screen readers, so no task depends on dragging.",
+      },
+      {
+        heading: "Protect work before it is lost",
+        body: "Added autosave that never drops a failed edit, a stop when two tabs conflict, version history, and backups that preview and validate before anything is written, never overwriting what exists.",
+      },
+      {
+        heading: "Borrow a calm design system",
+        body: "Reused the warm, paper-and-butter system from the Yedara research workspace, with one amber accent and tested contrast in light and dark, so the canvas stays the loudest thing on screen.",
+      },
+    ],
+    solution: {
+      summary:
+        "A workspace of projects that hold diagrams, charts, tables and dashboards, created from pasted text or imported data and edited by hand, then taken away as images, documents or data.",
+      highlights: [
+        "Flowcharts, mind maps, concept maps, timelines, sequence diagrams and org charts created from pasted text or by hand",
+        "Import from Excel, CSV, TSV, JSON or pasted cells, with a preview that reports what could not be read",
+        "22 chart types with a reasoned recommendation, plus number tiles, a Gantt schedule and sortable tables",
+        "Dashboards with drag, resize and keyboard control, and a full-screen canvas with collapsible panels",
+        "Export to PNG, SVG, PDF, CSV, JSON, embed code and a self-contained interactive HTML page",
+        "Autosave, version history, search, whole-library and per-project backups, and two example projects",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "Shadcn-style building blocks on Radix, restyled to one system: pill buttons, right-hand drawers for creating and importing, and dialogs kept for destructive confirmation only.",
+      },
+      {
+        label: "Tokens",
+        description: "One token file for light and dark, mirrored in code and tested for sync, contrast and the rule that no component uses a raw colour. Amber is only ever a fill under charcoal text.",
+      },
+      {
+        label: "Patterns",
+        description: "One shared document format behind every visualisation type, so import, filtering, export and dashboards work the same for each, with pure modules for reading, laying out and drawing.",
+      },
+      {
+        label: "Governance",
+        description: "More than 640 automated tests, including accessibility checks on every main screen, and a test that fails if the app ever makes a network call with user data.",
+      },
+    ],
+    outcome:
+      "Vizora shipped as a free edition with no account and no trial clock, taking pasted text or a spreadsheet to an editable, exportable visualisation in one private workspace. Paid tiers are described as planned and nothing for them is built.",
+    metrics: [
+      { value: "22", label: "Chart types" },
+      { value: "640+", label: "Automated tests" },
+      { value: "0", label: "Accounts or uploads" },
+    ],
+    reflection:
+      "The most useful decision was treating the browser's storage as a real database with real failure modes. Once losing work was the main risk, the quieter features such as autosave status, version history and backups mattered more than another chart type. What remains is a pass in real browsers and on touch devices, and drag and drop for reordering.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/vizora-universal-visualisation/01-hero.jpg",
+        alt: "Vizora landing page with the headline Turn anything into a visual and an illustration of a flowchart, a bar chart and a timeline in one workspace",
+        caption: "The live product at getvizora.vercel.app — turn anything into a visual, local-first and free.",
+      },
+      {
+        src: "/case-studies/screenshots/vizora-universal-visualisation/02-flowchart.jpg",
+        alt: "Vizora workspace showing a launch process flowchart with a decision, beside the source text it was generated from and an Inspector panel",
+        caption: "A flowchart generated from plain text, with the source on the left and an Inspector for editing on the right.",
+      },
+      {
+        src: "/case-studies/screenshots/vizora-universal-visualisation/03-chart.jpg",
+        alt: "Vizora chart editor showing a revenue-by-month line chart with a recommendation explaining why a multi-series line was suggested and a list of chart types",
+        caption: "A chart from imported data, with a plain-language reason for the recommendation and every other chart type one click away.",
+      },
+      {
+        src: "/case-studies/screenshots/vizora-universal-visualisation/04-dashboard.jpg",
+        alt: "Vizora dashboard with a total revenue number tile and three charts that can be dragged and resized, with the imported dataset listed on the left",
+        caption: "A dashboard of number tiles and charts built from one imported dataset, with autosave status shown at the top.",
       },
     ],
   },

@@ -11,4 +11,5 @@ export const heroReel: { slug: string; shot?: number }[] = [
   { slug: "uxledger-ux-debt-tracker" },
   { slug: "ordo-product-roadmaps" },
   { slug: "aemora-figma-to-aem-dialogs" },
+  { slug: "vizora-universal-visualisation", shot: 1 },
 ];
