@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes } from "lucide-react";
+import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes, Smartphone } from "lucide-react";
 import type { GalleryImage } from "@/components/CaseStudyGallery";
 
 export interface DesignStrategyStep {
@@ -2045,6 +2045,127 @@ const allProjects: Project[] = [
         src: "/case-studies/screenshots/vizora-universal-visualisation/04-dashboard.jpg",
         alt: "Vizora dashboard with a total revenue number tile and three charts that can be dragged and resized, with the imported dataset listed on the left",
         caption: "A dashboard of number tiles and charts built from one imported dataset, with autosave status shown at the top.",
+      },
+    ],
+  },
+  {
+    slug: "tableshift-mobile-data-tables",
+    title: "TableShift — Mobile Layouts for Data Tables",
+    category: "Side Projects",
+    subcategory: "Tools",
+    industry: "Design Tools / Responsive Design",
+    role: "Designer & Builder",
+    timeline: "Nov 2026",
+    icon: Smartphone,
+    description: "A tool that reads a screenshot of a desktop data table and suggests the mobile layout patterns that fit it best, with the reasoning and a working phone preview of each.",
+    impact: "Turned the usual guess between cards and sideways scrolling into a ranked, explained comparison of ten layout patterns, previewed with the table's own data.",
+    tags: ["Responsive Design", "AI-assisted"],
+    liveUrl: "https://gettableshift.vercel.app/",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "Vitest", "Groq (vision model)", "Vercel"],
+    context:
+      "Wide data tables are common in enterprise products and rarely survive a phone screen. Designers tend to reach for the same one or two fixes, cards or sideways scrolling, without checking whether they suit the data. TableShift set out to make that choice from the table itself.",
+    challenge:
+      "Reading a table from a picture needs AI, but a design recommendation has to be consistent and explainable. The tool had to use a model for the part only a model can do, keep it out of the judgement, and still let the designer correct what it got wrong.",
+    research: {
+      methods: ["Review of common responsive table patterns, noting what each keeps and what it gives up", "Study of what makes real tables hard: grouped headers, stacked cells, expanded rows, status badges and row actions", "Review of how a screenshot can mislead a model, including cropped columns, toolbar controls and text posing as instructions"],
+      summary:
+        "Found that no pattern is best in general. The right one depends on how many columns matter, whether people compare rows, and whether the columns are grouped or hold actions. Those are readable facts about a table, which makes them something rules can score.",
+    },
+    insights: [
+      {
+        title: "Let the model read, not decide",
+        description: "A model is good at turning pixels into columns and rows, but its opinion on layout can change from one run to the next. Keeping all scoring in fixed rules means the same table structure always gets the same ranking.",
+      },
+      {
+        title: "A reading has to be correctable",
+        description: "Column names, data types and importance are inferred, so any of them can be wrong. Showing them as editable fields, with rankings and previews updating at once, keeps the designer in charge of the result.",
+      },
+      {
+        title: "A pattern name is not enough to choose by",
+        description: "List-detail and column picker mean little until the actual data sits inside them. Rendering each option on a phone with the table's own rows makes the trade-off visible.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Split the system into two layers",
+        body: "A vision layer returns only what is visible, checked against a schema. A separate recommendation layer applies weighted criteria, adjustment rules and caps. The AI never supplies a score or a rank.",
+      },
+      {
+        heading: "Score in the open",
+        body: "Each pattern is scored on information preservation, mobile readability, data relationships, interaction simplicity, accessibility and build effort, with advantages and limitations written out.",
+      },
+      {
+        heading: "Preview with the real table",
+        body: "Built a live preview of every pattern at five phone widths or a custom one, and a compare view that puts the top three side by side.",
+      },
+      {
+        heading: "Refuse to guess",
+        body: "Unreadable cells are marked rather than filled in, low-confidence readings carry a caution or produce no recommendation, and dashboards or other images are turned away.",
+      },
+      {
+        heading: "Treat the screenshot as untrusted",
+        body: "Text inside an image is transcribed or ignored, never followed. The image is sent only when analysis is started, and is not stored or logged by the app.",
+      },
+    ],
+    solution: {
+      summary:
+        "Paste a screenshot, run one analysis, and get a ranked set of mobile layouts with reasoning, build notes and a phone preview for each.",
+      highlights: [
+        "Paste straight from the clipboard, with no account",
+        "Ten patterns, from cards, expandable rows and list-detail to column picker, grouped sections, tabbed column groups and bottom sheet",
+        "Why, fields, interaction, accessibility, build and score notes for each option",
+        "Editable detected table, with rankings and previews updating as columns change",
+        "Single and side-by-side compare views at 320 to 430px or a custom width",
+        "Light and dark themes",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "One shared preview frame and renderer, with a separate component per pattern, so a new pattern is added without touching the others.",
+      },
+      {
+        label: "Tokens",
+        description: "Reused the warm, paper-and-butter system from my other tools, with one amber accent in light and dark, so the phone preview stays the focus.",
+      },
+      {
+        label: "Patterns",
+        description: "Each layout pattern is defined once with its scores, trade-offs, interaction notes and accessibility notes, which feed the ranking and the explanation alike.",
+      },
+      {
+        label: "Governance",
+        description: "Automated tests cover the scoring rules, the preview model and the parsing of model output, so a change to a rule shows up before it ships.",
+      },
+    ],
+    outcome:
+      "TableShift shipped as a free tool that takes a pasted screenshot to a ranked, previewed set of mobile table layouts. It started with five patterns and grew to ten as more kinds of table were tried.",
+    metrics: [
+      { value: "10", label: "Layout patterns" },
+      { value: "61", label: "Automated tests" },
+      { value: "0", label: "Screenshots stored" },
+    ],
+    reflection:
+      "Drawing the line between reading and judging was the decision that held up. It made the results explainable and testable. The scores for the leading options can sit very close together, so the next step is to make the ranking say more clearly what separates them, and to check the recommendations with designers on their own tables.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/tableshift-mobile-data-tables/01-hero.jpg",
+        alt: "TableShift landing page with the headline Make your desktop tables mobile-friendly and an area for pasting a table screenshot",
+        caption: "The live product at gettableshift.vercel.app, where one pasted screenshot starts the analysis.",
+      },
+      {
+        src: "/case-studies/screenshots/tableshift-mobile-data-tables/02-recommendations.jpg",
+        alt: "TableShift results showing three ranked layout options with scores and reasoning, beside a phone preview of a list of purchase orders",
+        caption: "Ranked options with the reasoning, next to a phone preview built from the table's own rows (sample data).",
+      },
+      {
+        src: "/case-studies/screenshots/tableshift-mobile-data-tables/03-compare.jpg",
+        alt: "TableShift compare view with list-detail, horizontal scrolling table and column picker previews side by side on three phones",
+        caption: "Compare view puts the top three side by side, so trade-offs can be judged by looking.",
+      },
+      {
+        src: "/case-studies/screenshots/tableshift-mobile-data-tables/04-detected-table.jpg",
+        alt: "TableShift detected table editor listing each column with its data type and importance, beside a card layout preview",
+        caption: "The detected structure is editable, and rankings and previews follow the corrections.",
       },
     ],
   },
