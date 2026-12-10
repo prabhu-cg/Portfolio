@@ -12,9 +12,15 @@ const cards = heroReel.flatMap((entry) => {
     : [];
 });
 
-// Vertical rhythm of the strip. Repeats every four cards, so keep the card
-// count a multiple of four and the loop seam stays on the beat.
+// Vertical rhythm of the strip, repeating every four cards.
 const OFFSETS = ["0rem", "1.75rem", "0.5rem", "2.5rem"];
+
+// A lone card after the last full group would sit level with the first card
+// where the strip loops, so it takes the second offset instead.
+const offsetFor = (index: number) =>
+  index === cards.length - 1 && index % OFFSETS.length === 0
+    ? OFFSETS[1]
+    : OFFSETS[index % OFFSETS.length];
 
 export function ProductFilmstrip() {
   return (
@@ -25,7 +31,7 @@ export function ProductFilmstrip() {
           href={`/projects/${project.slug}`}
           draggable={false}
           aria-label={`${project.title.split(" — ")[0]}: view case study`}
-          style={{ marginTop: OFFSETS[index % OFFSETS.length] }}
+          style={{ marginTop: offsetFor(index) }}
           className="group flex w-[20rem] shrink-0 flex-col gap-3 sm:w-[26rem]"
         >
           <div className="relative aspect-[16/11] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_20px_40px_-24px_rgb(0_0_0/0.45)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:shadow-[0_28px_48px_-24px_rgb(0_0_0/0.5)]">
