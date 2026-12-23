@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes, Smartphone, Signpost, MessageCircleQuestion } from "lucide-react";
+import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes, Smartphone, Signpost, MessageCircleQuestion, SwatchBook } from "lucide-react";
 import type { GalleryImage } from "@/components/CaseStudyGallery";
 
 export interface DesignStrategyStep {
@@ -2446,6 +2446,134 @@ const allProjects: Project[] = [
         src: "/case-studies/screenshots/formiq-ai-prompt-builder/04-prompt.jpg",
         alt: "Formiq finished prompt with format and style options and an instruction quality score",
         caption: "The finished prompt with a rule-based quality assessment and what to improve first.",
+      },
+    ],
+  },
+  {
+    slug: "token-system-generator-pro",
+    title: "Token System Generator Pro — Figma Plugin",
+    category: "Side Projects",
+    subcategory: "Plugins",
+    industry: "Design Tools / Design Systems",
+    role: "Designer & Builder",
+    timeline: "Apr – Nov 2026",
+    icon: SwatchBook,
+    description: "A free Figma plugin that builds a complete design token system, from color ramps to typography, as Figma Variables and local styles, and exports it as JSON for developers.",
+    impact: "Replaced hours of hand-building variables with a guided setup that produces a layered token system and a developer-ready JSON export from a few brand colors.",
+    tags: ["Design Systems", "Figma Plugin"],
+    liveUrl: "https://www.figma.com/community/plugin/1705637031140532542/token-system-generator-pro",
+    stack: ["TypeScript", "Figma Plugin API", "HTML", "CSS", "esbuild", "ESLint", "Claude Code"],
+    context: "Design tokens are the base of a design system, and building them by hand is slow and inconsistent: ramp after ramp, then aliases, then type styles, then a separate file for developers. Token System Generator Pro set out to do that setup inside Figma, on every plan including the free one.",
+    challenge: "The plugin had to serve a new project, a blank starting point and a file already full of styles, produce a correct layered structure, and write into someone's working file without damaging anything it did not create.",
+    research: {
+      methods: [
+        "Review of how design tokens are layered into global, alias and component levels",
+        "Study of perceptual color spaces and contrast standards for generating usable ramps",
+        "Testing the export against Style Dictionary, the tool developers would feed it to",
+      ],
+      summary: "Found that generating values is the easy part. A token system is only useful if the layers reference each other correctly, the colors are usable for text, the export builds without hand-editing, and running the tool again is safe.",
+    },
+    insights: [
+      {
+        title: "Running it twice is where trust is won or lost",
+        description: "People regenerate as their brand changes. A plugin that deletes too much, or stops halfway, can wreck a working file, so what gets replaced has to be narrow, listed up front and all or nothing.",
+      },
+      {
+        title: "Even steps need a perceptual color space",
+        description: "Ramps built by mixing toward white and black look uneven across hues. Generating in OKLCH keeps the steps consistent while stop 500 stays exactly the brand color.",
+      },
+      {
+        title: "Contrast belongs beside the ramp",
+        description: "A color can look right and still fail behind text. Showing WCAG and APCA results for every stop lets the problem be caught before the tokens spread through a file.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Offer three ways in",
+        body: "From Scratch for brand colors, Starter System for a ready-made base, and Smart Convert for files that already have paint and text styles.",
+      },
+      {
+        heading: "Let teams choose the depth",
+        body: "Two tiers for smaller systems, three for those that need component tokens, with every layer referencing the one below.",
+      },
+      {
+        heading: "Show the result before making it",
+        body: "Color ramps preview live as values are typed, and output options are set out before anything is written.",
+      },
+      {
+        heading: "Make replacement safe",
+        body: "Only the collections and styles the plugin made are replaced. New tokens are built first and old ones removed only when the whole run succeeds.",
+      },
+      {
+        heading: "Design the handoff too",
+        body: "Exported JSON keeps alias references and units, and is a valid Style Dictionary source.",
+      },
+    ],
+    solution: {
+      summary: "A step-by-step Figma plugin that goes from a few brand colors to a layered set of variables and styles, with contrast checks and a developer export, without leaving Figma.",
+      highlights: [
+        "10-stop OKLCH color ramps with a live preview",
+        "WCAG 2 and APCA contrast checker",
+        "Typography, spacing, radius and border width, with optional elevation, opacity and z-index",
+        "2-tier or 3-tier variable architecture with scopes and code syntax",
+        "Smart Convert for existing paint and text styles",
+        "JSON export by copy or download, with an optional foundation frame drawn on the canvas",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "A wizard panel where color fields, previews and scale controls behave the same across every path.",
+      },
+      {
+        label: "Tokens",
+        description: "Global, alias and component collections, each referencing the layer beneath, with consistent names and web code syntax.",
+      },
+      {
+        label: "Patterns",
+        description: "One generation pipeline for 2-tier and 3-tier systems, with staged writes and rollback if anything fails.",
+      },
+      {
+        label: "Governance",
+        description: "Automated tests against an in-memory Figma mock, including forced failures that must leave the file unchanged.",
+      },
+    ],
+    outcome: "Token System Generator Pro is published on Figma Community as a free plugin. It runs entirely inside Figma with no network requests. Light and dark modes are not generated yet.",
+    metrics: [
+      {
+        value: "3",
+        label: "Ways to start",
+      },
+      {
+        value: "180+",
+        label: "Automated tests",
+      },
+      {
+        value: "0",
+        label: "Network requests",
+      },
+    ],
+    reflection: "The work that mattered most was not the generator but what happens when it goes wrong. Treating someone's Figma file as something that must never be left half-changed shaped the whole build. Dark mode and suggested contrast fixes are the next steps.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/token-system-generator-pro/01-hero.jpg",
+        alt: "Token System Generator Pro cover showing color ramps and the Global, Alias and Component layers",
+        caption: "The plugin, free on Figma Community.",
+      },
+      {
+        src: "/case-studies/screenshots/token-system-generator-pro/02-ramps.jpg",
+        alt: "Plugin panel previewing color ramps for brand and semantic colors",
+        caption: "Ramps update as colors are typed, with stop 500 matching the input exactly.",
+      },
+      {
+        src: "/case-studies/screenshots/token-system-generator-pro/03-contrast.jpg",
+        alt: "Plugin contrast checker showing WCAG and APCA results for each color stop",
+        caption: "The contrast checker shows where each ramp reaches AA.",
+      },
+      {
+        src: "/case-studies/screenshots/token-system-generator-pro/04-json.jpg",
+        alt: "Plugin panel confirming variables were created, with the JSON export",
+        caption: "The finished system as Style Dictionary compatible JSON.",
       },
     ],
   },
