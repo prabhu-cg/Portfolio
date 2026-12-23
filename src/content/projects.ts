@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes, Smartphone } from "lucide-react";
+import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes, Smartphone, Signpost, MessageCircleQuestion } from "lucide-react";
 import type { GalleryImage } from "@/components/CaseStudyGallery";
 
 export interface DesignStrategyStep {
@@ -2166,6 +2166,286 @@ const allProjects: Project[] = [
         src: "/case-studies/screenshots/tableshift-mobile-data-tables/04-detected-table.jpg",
         alt: "TableShift detected table editor listing each column with its data type and importance, beside a card layout preview",
         caption: "The detected structure is editable, and rankings and previews follow the corrections.",
+      },
+    ],
+  },
+  {
+    slug: "naviqo-website-navigation",
+    title: "Naviqo — Visual Website Navigation Design",
+    category: "Side Projects",
+    subcategory: "Tools",
+    industry: "Design Tools / Information Architecture",
+    role: "Designer & Builder",
+    timeline: "Dec 2026",
+    icon: Signpost,
+    description: "A browser-based tool for structuring, designing and previewing website navigation, from simple dropdowns to mega menus and sidebars, with a working preview and code export.",
+    impact: "Replaced static menu mock-ups with a working model that can be edited, compared across patterns, checked for accessibility and exported as code, with no account or backend.",
+    tags: ["Information Architecture", "Local-first"],
+    liveUrl: "https://getnaviqo.vercel.app/",
+    stack: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Zustand",
+      "dnd-kit",
+      "Zod",
+      "Vitest",
+      "Playwright",
+      "axe",
+      "Claude Code",
+      "Vercel",
+    ],
+    context: "Navigation looks simple and is hard to get right. Pages pile up, mega menus lose their shape, and what works on a wide screen turns into dead ends on a phone. A static mock-up hides most of this until it is built. Naviqo set out to make the structure, the design and the behaviour something a person can try before that.",
+    challenge: "One model had to drive four very different patterns across desktop, tablet and phone, stay approachable for non-technical owners, offer advice without pretending to know more than it does, and hand developers something usable, all in the browser.",
+    research: {
+      methods: [
+        "Review of common navigation patterns and where each breaks down as content grows",
+        "Study of how hierarchy depth, item count and screen size change which pattern fits",
+        "Review of keyboard, labelling and contrast requirements for menus",
+      ],
+      summary: "Found that the recurring problems are structural before they are visual: unclear groupings, pages with no obvious home, and layouts that were never tried on a phone. That made a shared, editable hierarchy the centre of the product, with every view drawn from it.",
+    },
+    insights: [
+      {
+        title: "Content and presentation have to be separate",
+        description: "Trying a second layout usually means building it again. Keeping the menu items apart from the pattern, theme and layout lets someone switch or save variations without touching their content.",
+      },
+      {
+        title: "A preview has to behave, not just look right",
+        description: "Whether a menu works depends on opening it, moving through it and seeing it on a narrow screen. The preview runs the real components, so it can be judged by using it.",
+      },
+      {
+        title: "Advice is only useful if it shows its working",
+        description: "A score with no explanation invites either blind trust or dismissal. Naming the rules that cost points, and saying the thresholds are untested, gives someone something to act on or argue with.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "One model, two editors",
+        body: "Built a form editor and a visual board over the same data, plus a layers panel, so people can work whichever way suits them and see the preview update at once.",
+      },
+      {
+        heading: "Recommend by rules, not AI",
+        body: "Scored patterns on hierarchy, item count, density, responsive needs and stated priority, so the same structure always gets the same suggestions and each can be explained.",
+      },
+      {
+        heading: "Build accessibility into the check, not the afterthought",
+        body: "Added an audit that explains each problem and its fix, and keyboard alternatives for drag and drop.",
+      },
+      {
+        heading: "Carry the design through to code",
+        body: "Added export as HTML, CSS and JavaScript, React with TypeScript, or JSON, validated before download.",
+      },
+      {
+        heading: "Say what the screen can support",
+        body: "Made the editor desktop-only below 1024px with a clear explanation, instead of keeping a cramped version, while the website stays fully responsive.",
+      },
+    ],
+    solution: {
+      summary: "A navigation design workspace where one hierarchy drives editable, previewable and exportable menus across four patterns and three screen sizes.",
+      highlights: [
+        "Horizontal dropdown, mega menu, nested sidebar and mobile navigation from one hierarchy",
+        "A visual mega menu builder with columns, featured links, image cards, banners and calls to action",
+        "Live desktop, tablet and mobile previews using the real renderers",
+        "Rule-based pattern suggestions with side-by-side comparison and saved variations",
+        "A health score, accessibility audit and version history",
+        "Export to HTML/CSS/JS, React with TypeScript or JSON",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "One set of navigation renderers, shared by the editor preview, the comparison view and the marketing website, so what is shown is what was built.",
+      },
+      {
+        label: "Tokens",
+        description: "A warm paper-and-butter system for the app, kept apart from the six themes for previewed navigation so the tool's styling never leaks into the user's design.",
+      },
+      {
+        label: "Patterns",
+        description: "Collapsible ruled sections, right-hand drawers for creating and importing, and dialogs kept for destructive confirmation and comparison.",
+      },
+      {
+        label: "Governance",
+        description: "Automated unit and browser tests, including accessibility scans, and contrast rules enforced on the design tokens.",
+      },
+    ],
+    outcome: "Naviqo shipped as a free tool with a marketing website, taking a blank project or an example template to a previewed, checked and exportable navigation without an account. Shareable previews and website analysis are planned and not built.",
+    metrics: [
+      {
+        value: "4",
+        label: "Navigation patterns",
+      },
+      {
+        value: "390+",
+        label: "Automated tests",
+      },
+      {
+        value: "0",
+        label: "Accounts required",
+      },
+    ],
+    reflection: "The useful discipline was being plain about what the advice is. The scoring weights are starting hypotheses, not proven values, and the interface says so. The next step is usability testing to tune them, followed by screen-reader testing and checks in Safari and Firefox.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/naviqo-website-navigation/01-hero.jpg",
+        alt: "Naviqo landing page with the headline Structure. Design. Navigate. above a laptop showing the workspace",
+        caption: "The live product at getnaviqo.vercel.app.",
+      },
+      {
+        src: "/case-studies/screenshots/naviqo-website-navigation/02-mega-menu.jpg",
+        alt: "Naviqo workspace with a layers panel, form editor and a live preview of an open mega menu",
+        caption: "The workspace: hierarchy, editor and a working mega menu preview built from the same data (example template).",
+      },
+      {
+        src: "/case-studies/screenshots/naviqo-website-navigation/03-compare.jpg",
+        alt: "Naviqo comparison dialog showing mega menu, horizontal dropdown and sidebar versions side by side",
+        caption: "Suggested patterns compared side by side, using the same content.",
+      },
+      {
+        src: "/case-studies/screenshots/naviqo-website-navigation/04-health.jpg",
+        alt: "Naviqo health panel showing a score of 95 out of 100 and the rules that cost the most points",
+        caption: "The health score names each rule that cost points and how to address it.",
+      },
+    ],
+  },
+  {
+    slug: "formiq-ai-prompt-builder",
+    title: "Formiq — Guided AI Prompt Builder",
+    category: "Side Projects",
+    subcategory: "Tools",
+    industry: "AI Tools / Productivity",
+    role: "Designer & Builder",
+    timeline: "Dec 2026",
+    icon: MessageCircleQuestion,
+    description: "A tool that turns a vague idea into a structured AI prompt by asking only the questions that would change the result, then writing it from an editable blueprint.",
+    impact: "Replaced blank-box prompting and fill-in templates with guided discovery that shows which parts were stated, inferred or assumed.",
+    tags: ["AI Tools", "Human-AI Design"],
+    liveUrl: "https://getformiq.vercel.app/",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Zod",
+      "IndexedDB",
+      "Vitest",
+      "Playwright",
+      "Claude Code",
+      "Vercel",
+    ],
+    context: "Most people know roughly what they want from an AI and not how to ask for it. A template gives them a form to fill in that may not fit, and a one-line request leaves the model to guess. Formiq set out to work out what is missing and ask for it in plain language.",
+    challenge: "The tool had to help people with no prompt-writing knowledge without burying them in questions, never invent requirements on their behalf, and stay useful to those who want to control every line.",
+    research: {
+      methods: [
+        "Review of prompt templates and prompt generators to see where they guess or over-ask",
+        "Study of the details that change a result: audience, outcome, constraints and format",
+        "Repeated runs of the flow with loose, one-sentence ideas to find unnecessary steps",
+      ],
+      summary: "Found that the gap is rarely wording. It is missing decisions. That moved the design from generating text towards finding requirements, and made it important to show where every requirement came from.",
+    },
+    insights: [
+      {
+        title: "Ask only what would change the answer",
+        description: "Every extra question costs attention. Questions come one at a time, each says why it is being asked, and any of them can be skipped.",
+      },
+      {
+        title: "Guesses must look like guesses",
+        description: "A confident prompt can hide things the person never said. Marking each line as You said, Inferred or Assumed makes the guesses easy to find and correct.",
+      },
+      {
+        title: "Not knowing is a valid answer",
+        description: "Forcing an answer produces invented detail. Offering I don't know, which records a labelled default, keeps the flow moving without pretending certainty.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Put a blueprint between the idea and the prompt",
+        body: "The prompt is composed from an editable blueprint, so it cannot contain requirements the person did not state, confirm or accept.",
+      },
+      {
+        heading: "Shorten the path",
+        body: "Start in one click, move straight from questions to blueprint and prompt, and offer Just give me the prompt for those who want to skip the questions.",
+      },
+      {
+        heading: "Use AI for reading, rules for judging",
+        body: "Model steps return schema-checked data. Question order, prompt composition and the quality score are fixed rules that give the same result for the same input.",
+      },
+      {
+        heading: "Be honest about the score",
+        body: "The quality panel measures how complete and consistent the instructions are, and states that it does not predict how any model will respond.",
+      },
+      {
+        heading: "Keep work on the device",
+        body: "Projects are stored in the browser with JSON backup, no account is needed, and external AI processing is disclosed when a live model is configured.",
+      },
+    ],
+    solution: {
+      summary: "A four-step flow of understanding, questions, blueprint and prompt that turns a loose description into a complete instruction the person can check and edit.",
+      highlights: [
+        "One contextual question at a time, with skip, I don't know and back",
+        "An editable blueprint with provenance on every line",
+        "Prompt layouts for general use, ChatGPT, Claude, Gemini, coding assistants and website builders",
+        "A rule-based instruction quality assessment with fixes linked to the blueprint",
+        "A prompt library, templates, version history and Markdown or text export",
+        "Light and dark themes, built to WCAG 2.2 AA",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "A provenance marker carrying both icon and text, reused across questions, blueprint and summary so meaning never depends on colour.",
+      },
+      {
+        label: "Tokens",
+        description: "Reused the paper-and-butter system from Ordo, with one amber accent marking the next action, in light and dark.",
+      },
+      {
+        label: "Patterns",
+        description: "Prompt formats defined as layout profiles in a registry, so a new one is added as data without changing the composer.",
+      },
+      {
+        label: "Governance",
+        description: "Unit, integration and browser tests with accessibility scans, and Free and Pro limits defined in one place.",
+      },
+    ],
+    outcome: "Formiq shipped as a free, account-less tool. The public demo runs a labelled, rule-based Mock AI rather than a live model, and accounts, sync and payments are not built yet.",
+    metrics: [
+      {
+        value: "6",
+        label: "Prompt layouts",
+      },
+      {
+        value: "250+",
+        label: "Automated tests",
+      },
+      {
+        value: "0",
+        label: "Accounts required",
+      },
+    ],
+    reflection: "The first version made people click through each stage. Cutting those stops made the same logic feel far lighter. The next step is to connect a live model and test the questions with people who have never written a prompt.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/formiq-ai-prompt-builder/01-hero.jpg",
+        alt: "Formiq landing page with the headline Say it loosely. Get it exactly. beside an example blueprint sheet",
+        caption: "The live product at getformiq.vercel.app.",
+      },
+      {
+        src: "/case-studies/screenshots/formiq-ai-prompt-builder/02-question.jpg",
+        alt: "Formiq asking what a piece should achieve for the reader, beside a summary of what it has so far",
+        caption: "One question, why it is being asked, and what has been understood so far.",
+      },
+      {
+        src: "/case-studies/screenshots/formiq-ai-prompt-builder/03-blueprint.jpg",
+        alt: "Formiq blueprint review screen with counts of stated, inferred and assumed lines",
+        caption: "The blueprint, where each line is marked and editable (public demo with Mock AI).",
+      },
+      {
+        src: "/case-studies/screenshots/formiq-ai-prompt-builder/04-prompt.jpg",
+        alt: "Formiq finished prompt with format and style options and an instruction quality score",
+        caption: "The finished prompt with a rule-based quality assessment and what to improve first.",
       },
     ],
   },

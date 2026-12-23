@@ -12,6 +12,8 @@ export const heroReel: { slug: string; shot?: number }[] = [
   { slug: "aemora-figma-to-aem-dialogs" },
   { slug: "vizora-universal-visualisation", shot: 1 },
   { slug: "tableshift-mobile-data-tables", shot: 1 },
+  { slug: "naviqo-website-navigation", shot: 1 },
+  { slug: "formiq-ai-prompt-builder" },
   { slug: "doxa-community-decisions" },
   { slug: "yedara-ux-research-workspace" },
 ];
