@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes, Smartphone, Signpost, MessageCircleQuestion, SwatchBook } from "lucide-react";
+import { Languages, ListChecks, Gauge, ClipboardCheck, Network, RefreshCw, ParkingSquare, FileEdit, Bookmark, FileText, Compass, ScanSearch, FileCode2, Scissors, Palette, ClipboardList, Type, MessagesSquare, Microscope, Route, Blocks, Shapes, Smartphone, Signpost, MessageCircleQuestion, SwatchBook, SearchCheck, FileOutput, BookOpenText, History, LayoutTemplate } from "lucide-react";
 import type { GalleryImage } from "@/components/CaseStudyGallery";
 
 export interface DesignStrategyStep {
@@ -2574,6 +2574,641 @@ const allProjects: Project[] = [
         src: "/case-studies/screenshots/token-system-generator-pro/04-json.jpg",
         alt: "Plugin panel confirming variables were created, with the JSON export",
         caption: "The finished system as Style Dictionary compatible JSON.",
+      },
+    ],
+  },
+  {
+    slug: "designlens-design-system-auditor",
+    title: "DesignLens — Figma Plugin",
+    category: "Side Projects",
+    subcategory: "Plugins",
+    industry: "Design Tools / Design Systems",
+    role: "Designer & Builder",
+    timeline: "Jul – Dec 2026",
+    icon: SearchCheck,
+    description: "A free Figma plugin that audits a design system file, scores its health and lists what to fix first, without any data leaving the machine.",
+    impact: "Turned the open question of how healthy a design system is into a weighted score and a prioritized fix list that can be worked through inside Figma.",
+    tags: ["Design Systems", "Figma Plugin"],
+    stack: ["TypeScript", "React", "Vite", "esbuild", "Figma Plugin API", "Vitest", "Claude Code"],
+    context: "Design system libraries drift: hardcoded colors, missing states, inconsistent names and contrast that no longer passes. Checking for all of it by hand is slow, so it often waits until something breaks. DesignLens set out to run that review inside the library file.",
+    challenge: "An audit can easily return hundreds or thousands of findings. The plugin had to scan large files without freezing Figma, help a maintainer decide where to start, explain its score, and be honest about what a single-file scan cannot know.",
+    research: {
+      methods: [
+        "Mapping design system problems into audit categories, each with a rationale and a fix",
+        "Review of WCAG contrast, target size and focus requirements",
+        "Automated tests of the contrast math, rule helpers, registry and scoring",
+      ],
+      summary: "Found that detecting problems is only half the job. A long list without priority is as unhelpful as no list, and a score nobody can explain is not trusted.",
+    },
+    insights: [
+      {
+        title: "A score is only a way to a starting point",
+        description: "Maintainers need to know which categories would lift the score the most, one click from the issues behind them.",
+      },
+      {
+        title: "Unused does not mean safe to delete",
+        description: "A scan sees one file, while a component may be used by others. Those findings are worded as hints, not verdicts.",
+      },
+      {
+        title: "An accessibility auditor has to pass its own checks",
+        description: "The plugin's light and dark themes are held to the same AA contrast bar it applies to users' files.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Start with where to start",
+        body: "The dashboard leads with the health score and the three categories that offer the biggest gains.",
+      },
+      {
+        heading: "Show the math",
+        body: "Penalties, bands and category weights are explained on the dashboard itself.",
+      },
+      {
+        heading: "Make triage fast",
+        body: "Filter, sort, bulk resolve or ignore with undo, use the keyboard and jump straight to the layer.",
+      },
+      {
+        heading: "Keep every rule independent",
+        body: "Each check registers on its own, so adding one does not change the scan engine or the interface.",
+      },
+      {
+        heading: "Stay local",
+        body: "No network access, no AI and no account, so file contents never leave the machine.",
+      },
+    ],
+    solution: {
+      summary: "A dashboard inside Figma that scans components, variants, variables and styles, ranks what it finds and tracks the score from one scan to the next.",
+      highlights: [
+        "About 40 audit rules across 11 categories",
+        "Weighted health score with a trend across scans",
+        "Issue workflow with bulk actions, undo and keyboard shortcuts",
+        "WCAG AA or AAA contrast setting",
+        "Markdown and JSON reports generated locally",
+        "Light and dark themes that follow Figma",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "One dashboard, list and detail pattern shared across the audit, component and variable views.",
+      },
+      {
+        label: "Tokens",
+        description: "An orange accent reserved for brand and action, never for status, in both themes.",
+      },
+      {
+        label: "Patterns",
+        description: "Every issue carries the same fields: severity, why it matters, suggested fix, impact and effort.",
+      },
+      {
+        label: "Governance",
+        description: "Resolved and ignored choices persist across rescans, and unit tests cover the scoring and contrast math.",
+      },
+    ],
+    outcome: "DesignLens is submitted to Figma Community as a free plugin and is under review. It runs entirely inside Figma with no network requests. Scans cover one file at a time.",
+    metrics: [
+      {
+        value: "~40",
+        label: "Audit rules",
+      },
+      {
+        value: "11",
+        label: "Categories",
+      },
+      {
+        value: "0",
+        label: "Network requests",
+      },
+    ],
+    reflection: "The useful work was deciding what the findings mean, not only collecting them. Explaining the score and hedging what the plugin cannot see made it more trustworthy than a bigger rule count would have. Broader rule coverage is the next step.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/designlens-design-system-auditor/01-hero.jpg",
+        alt: "DesignLens cover beside the health dashboard showing a score of 79 and category scores",
+        caption: "A health score and the categories to fix first.",
+      },
+      {
+        src: "/case-studies/screenshots/designlens-design-system-auditor/02-audit.jpg",
+        alt: "Audit view with selected issues and a detail panel explaining a missing focus indicator",
+        caption: "Findings are filtered, bulk resolved and traced to the layer.",
+      },
+      {
+        src: "/case-studies/screenshots/designlens-design-system-auditor/03-score.jpg",
+        alt: "Dashboard explaining how category weights produce the health score",
+        caption: "The score explains itself.",
+      },
+      {
+        src: "/case-studies/screenshots/designlens-design-system-auditor/04-reports.jpg",
+        alt: "Reports view with Markdown and JSON export and an executive summary",
+        caption: "Markdown and JSON reports, generated in the file.",
+      },
+    ],
+  },
+  {
+    slug: "designmd-design-system-docs",
+    title: "DesignMD — Figma Plugin",
+    category: "Side Projects",
+    subcategory: "Plugins",
+    industry: "Developer Tools / Design Systems",
+    role: "Designer & Builder",
+    timeline: "Jul – Nov 2026",
+    icon: FileOutput,
+    description: "A free Figma plugin that extracts a file's variables, styles and components into Markdown documentation and token files for developers and AI tools.",
+    impact: "Replaced hand-written handoff documents with files generated from the design itself, the same way every time.",
+    tags: ["Design Systems", "Figma Plugin"],
+    stack: ["TypeScript", "React", "Vite", "Figma Plugin API", "JSZip", "Vitest", "Claude Code"],
+    context: "Design system documentation is usually written by hand and falls behind the file it describes. Developers and AI coding tools need the same facts in plain text: tokens, components, variants and the rules between them. DesignMD set out to generate that straight from Figma.",
+    challenge: "The output had to be accurate enough to build from, work on very large libraries without locking up Figma, and be produced deterministically, with no AI guessing at what the design meant.",
+    research: {
+      methods: [
+        "Study of W3C-style design tokens, CSS custom properties and Markdown as handoff formats",
+        "Automated tests against an in-memory Figma API, plus a self-test plugin run on real nodes",
+        "Large-file runs on community UI kits with thousands of components",
+      ],
+      summary: "Found that the hard part is fidelity at scale. Modes, aliases and variant differences are easy to get subtly wrong, and a single slow or corrupted component can stall a whole run.",
+    },
+    insights: [
+      {
+        title: "Contrast has to be checked per mode",
+        description: "A pair that passes in Light can fail in Dark, so every color mode is checked separately.",
+      },
+      {
+        title: "One broken component should not sink the export",
+        description: "A component that cannot be read becomes a warning, and the rest of the scan carries on.",
+      },
+      {
+        title: "Plain files travel furthest",
+        description: "Markdown, JSON and CSS can be read by teammates, build tools and AI assistants without a viewer.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Generate, never guess",
+        body: "One normalized model of the file feeds every output, so the formats always agree.",
+      },
+      {
+        heading: "Let people choose the scope",
+        body: "Scan the whole file or just the selection, and leave draft pages out.",
+      },
+      {
+        heading: "Preview before download",
+        body: "Generated files can be read and copied inside the plugin.",
+      },
+      {
+        heading: "Never freeze Figma",
+        body: "Work is sliced into small batches with progress and a Cancel button.",
+      },
+      {
+        heading: "Keep it private and free",
+        body: "No network, no AI, no account and no paid tier.",
+      },
+    ],
+    solution: {
+      summary: "A four-tab panel that goes from scan to contrast check to export, and hands over a documentation and token package.",
+      highlights: [
+        "design.md overview plus one Markdown file per component",
+        "tokens.json in W3C style, with aliases and modes",
+        "tokens.css with light and dark mode support",
+        "components.json with layer trees and variant differences",
+        "WCAG contrast checks in every color mode",
+        "File preview, copy and ZIP download",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "A compact panel with a small set of controls, documented in its own DESIGN.md.",
+      },
+      {
+        label: "Tokens",
+        description: "White paper, hairline rules and a single burnt-orange accent used consistently.",
+      },
+      {
+        label: "Patterns",
+        description: "Scan, review, export and preview, with the same order and states every time.",
+      },
+      {
+        label: "Governance",
+        description: "Unit and interface tests, a versioned output schema and a changelog for every format change.",
+      },
+    ],
+    outcome: "DesignMD is submitted to Figma Community as a free plugin and is under review. Large-file runs covered a UI kit with 2,370 components and sets while Figma stayed responsive. Larger files have not been measured.",
+    metrics: [
+      {
+        value: "500+",
+        label: "Automated tests",
+      },
+      {
+        value: "2,370",
+        label: "Components and sets in the largest test",
+      },
+      {
+        value: "0",
+        label: "Network requests",
+      },
+    ],
+    reflection: "Documentation is only useful if it can be trusted, so most of the effort went into the cases where output could be quietly wrong. Stating the limits in the files themselves, as warnings, turned out to matter as much as the extraction.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/designmd-design-system-docs/01-hero.jpg",
+        alt: "DesignMD cover beside the plugin summary of a scanned design system",
+        caption: "Variables, styles and components, counted after one scan.",
+      },
+      {
+        src: "/case-studies/screenshots/designmd-design-system-docs/02-contrast.jpg",
+        alt: "Contrast tab listing text and background pairs with WCAG results",
+        caption: "Contrast is checked in every color mode.",
+      },
+      {
+        src: "/case-studies/screenshots/designmd-design-system-docs/03-export.jpg",
+        alt: "Export tab with token and component outputs selected",
+        caption: "Choose exactly the files to generate.",
+      },
+      {
+        src: "/case-studies/screenshots/designmd-design-system-docs/04-files.jpg",
+        alt: "Generated design.md, component documentation and tokens.css side by side",
+        caption: "Plain files that people and tools can read.",
+      },
+    ],
+  },
+  {
+    slug: "documint-component-specs",
+    title: "Documint — Figma Plugin",
+    category: "Side Projects",
+    subcategory: "Plugins",
+    industry: "Design Tools / Design Systems",
+    role: "Designer & Builder",
+    timeline: "Apr – Dec 2026",
+    icon: BookOpenText,
+    description: "A free Figma plugin that turns a selected component into a spec page on the canvas: anatomy, properties, variants and accessibility.",
+    impact: "Turned the manual job of writing a component spec into selecting the component and choosing how much detail is needed.",
+    tags: ["Design Systems", "Figma Plugin"],
+    stack: ["TypeScript", "React", "Webpack", "Figma Plugin API", "Phosphor Icons", "Jest", "Claude Code"],
+    context: "A component is not finished when it is drawn. Developers need to know its parts, properties, measurements and accessibility behavior, and writing that up by hand for every component rarely happens. Documint set out to draw the spec next to the design.",
+    challenge: "Different readers need different depth, the spec has to stay useful as the component changes, and anything inferred, such as accessibility notes, must not be presented as verified.",
+    research: {
+      methods: [
+        "Review of what component specs cover: anatomy, redlines, resizing, tokens and accessibility",
+        "End-to-end tests that generate a full spec against a fake Figma API",
+        "Unit tests for the analysis and drawing logic",
+      ],
+      summary: "Found that one long spec serves nobody well. A quick overview, a developer handoff and full documentation are different documents built from the same component.",
+    },
+    insights: [
+      {
+        title: "Depth depends on the reader",
+        description: "Presets give a sensible starting set of sections, and any section can still be switched on or off.",
+      },
+      {
+        title: "A spec goes stale quietly",
+        description: "Regenerating adds a Changes section when the component has changed since the last spec.",
+      },
+      {
+        title: "Inferred is not verified",
+        description: "Accessibility notes come from the component's structure, so they are labelled as needing human review.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Three types of spec",
+        body: "Overview, Developer handoff and Full documentation, each adding to the one before.",
+      },
+      {
+        heading: "Put it on the canvas",
+        body: "The page is drawn beside the selected component, where the team already works.",
+      },
+      {
+        heading: "One clear action",
+        body: "Pick a type and press Generate spec.",
+      },
+      {
+        heading: "Borrow the team's brand",
+        body: "The spec can be themed with a color from the file.",
+      },
+      {
+        heading: "Leave nothing half-made",
+        body: "Cancelling during generation is designed to leave no partial spec behind.",
+      },
+    ],
+    solution: {
+      summary: "A small panel with three presets and eight sections that draws a structured spec page from a component, component set or instance.",
+      highlights: [
+        "Numbered anatomy diagram with a card for each part",
+        "Properties table and a preview of every variant",
+        "Redlines, resizing behavior and token coverage",
+        "Foundations and variable modes in full documentation",
+        "Accessibility guidance and text contrast checks",
+        "JSON download and light, dark or system appearance",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "Side navigation for spec types and a consistent section checklist across all three.",
+      },
+      {
+        label: "Tokens",
+        description: "One warm accent that can be swapped for the file's brand color in the generated spec.",
+      },
+      {
+        label: "Patterns",
+        description: "Select, choose, generate, with regeneration reporting what changed.",
+      },
+      {
+        label: "Governance",
+        description: "Accessibility notes are flagged for review, and tests run against only the Figma calls the manifest allows.",
+      },
+    ],
+    outcome: "Documint is submitted to Figma Community as a free plugin and is under review. It runs inside Figma with no network requests. Accessibility notes still need a human review.",
+    metrics: [
+      {
+        value: "3",
+        label: "Types of spec",
+      },
+      {
+        value: "8",
+        label: "Spec sections",
+      },
+      {
+        value: "0",
+        label: "Network requests",
+      },
+    ],
+    reflection: "The presets did more for usability than any single section, because they replace eight decisions with one. The next thing to validate is how generated specs hold up on real team libraries with many modes.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/documint-component-specs/01-hero.jpg",
+        alt: "Documint cover beside the panel for choosing spec sections",
+        caption: "Component specs, drawn on the canvas.",
+      },
+      {
+        src: "/case-studies/screenshots/documint-component-specs/02-handoff.jpg",
+        alt: "Developer handoff preset with six sections selected",
+        caption: "Developer handoff adds redlines, resizing and token coverage.",
+      },
+      {
+        src: "/case-studies/screenshots/documint-component-specs/03-full.jpg",
+        alt: "Full documentation preset with all eight sections in dark mode",
+        caption: "Full documentation includes foundations and variable modes.",
+      },
+      {
+        src: "/case-studies/screenshots/documint-component-specs/04-settings.jpg",
+        alt: "Settings for brand color, JSON download and appearance",
+        caption: "Brand color, JSON download and appearance settings.",
+      },
+    ],
+  },
+  {
+    slug: "dslog-design-system-changelog",
+    title: "DSLog — Figma Plugin",
+    category: "Side Projects",
+    subcategory: "Plugins",
+    industry: "Design Tools / Design Systems",
+    role: "Designer & Builder",
+    timeline: "Aug – Dec 2026",
+    icon: History,
+    description: "A free Figma plugin that tracks changes to design system components and tokens, so they can be reviewed and released with a written changelog.",
+    impact: "Gave design system changes a review and release trail inside the file, in place of changelogs written from memory.",
+    tags: ["Design Systems", "Figma Plugin"],
+    stack: ["TypeScript", "React", "Vite", "Figma Plugin API", "Vitest", "Claude Code"],
+    context: "When a design system changes, the teams using it need to know what changed, whether it breaks anything and how to move over. Figma's version history records that a file changed, not what that means for a component or token. DSLog keeps its own snapshots to answer that.",
+    challenge: "The plugin had to detect real changes reliably, classify their risk without pretending to certainty, keep review notes from being lost on rescans and stay fast when one edit touches thousands of items.",
+    research: {
+      methods: [
+        "Study of semantic versioning and release notes for design systems",
+        "Fixtures of 50, 250 and 1,000 components to test diffing at scale",
+        "Measuring the Changes page and storage with up to 5,000 changes",
+      ],
+      summary: "Found that a raw diff is not a changelog. Teams need each change classified, reviewed and explained, and the tool must say when it is only guessing.",
+    },
+    insights: [
+      {
+        title: "Classification should be predictable",
+        description: "Changes are marked breaking, potentially breaking, non-breaking or informational by fixed rules, never a confidence score.",
+      },
+      {
+        title: "A rename is a question, not a fact",
+        description: "A likely rename is flagged for confirmation instead of being silently merged.",
+      },
+      {
+        title: "Review work must survive a rescan",
+        description: "Decisions and notes carry over, and are reset only when the change itself comes back different.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Baseline first",
+        body: "Choose what to track, snapshot it, then compare later scans against it.",
+      },
+      {
+        heading: "Review like a queue",
+        body: "Accept, reject or annotate changes, with keyboard shortcuts and undo.",
+      },
+      {
+        heading: "Recommend, do not decide",
+        body: "A semantic version is suggested and applied only with approval.",
+      },
+      {
+        heading: "Keep the history in the file",
+        body: "Anyone opening the file with DSLog sees its baselines, releases and notes.",
+      },
+      {
+        heading: "Stay read-only",
+        body: "Components and variables are never modified.",
+      },
+    ],
+    solution: {
+      summary: "A tracker inside Figma that runs from baseline to scan, review and release, with a history that can be browsed by release, component or token.",
+      highlights: [
+        "Baselines of selected components and variable collections",
+        "Deterministic diff with severity and breaking-change verdicts",
+        "Review states, release notes and migration notes",
+        "Version recommendation and release readiness checklist",
+        "Markdown and JSON changelogs",
+        "Deprecations, release comparison and an optional impact index",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "A list and detail layout shared by the Changes and History pages.",
+      },
+      {
+        label: "Tokens",
+        description: "One brand accent with a fixed set of status colors for added, changed, removed and breaking.",
+      },
+      {
+        label: "Patterns",
+        description: "Track, scan, review and release as a single repeatable cycle.",
+      },
+      {
+        label: "Governance",
+        description: "Versioned releases, deprecations with replacements and tests for storage and migration.",
+      },
+    ],
+    outcome: "DSLog is submitted to Figma Community as a free plugin and is under review. It works with no network access or account. Two people using it on the same file at the same time are not merged, so the last save wins.",
+    metrics: [
+      {
+        value: "400+",
+        label: "Automated tests",
+      },
+      {
+        value: "5,000",
+        label: "Changes in the stress test",
+      },
+      {
+        value: "0",
+        label: "Network requests",
+      },
+    ],
+    reflection: "Performance was a design problem as much as an engineering one: a list of thousands of changes has to feel as quick as a list of ten, or people stop reviewing. Handling two people working at once is still open.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/dslog-design-system-changelog/01-hero.jpg",
+        alt: "DSLog cover beside the Changes page with a breaking change selected",
+        caption: "Every change classified and ready for review.",
+      },
+      {
+        src: "/case-studies/screenshots/dslog-design-system-changelog/02-release.jpg",
+        alt: "Releases page with a recommended major version",
+        caption: "Reviewed changes become a versioned release.",
+      },
+      {
+        src: "/case-studies/screenshots/dslog-design-system-changelog/03-history.jpg",
+        alt: "History page listing releases and the changes in one of them",
+        caption: "History by release, component or token.",
+      },
+      {
+        src: "/case-studies/screenshots/dslog-design-system-changelog/04-track.jpg",
+        alt: "Track page in dark mode for choosing components and variables",
+        caption: "Choose exactly what to track.",
+      },
+    ],
+  },
+  {
+    slug: "pattern-pilot-ui-sections",
+    title: "Pattern Pilot — Figma Plugin",
+    category: "Side Projects",
+    subcategory: "Plugins",
+    industry: "Design Tools / Web Design",
+    role: "Designer & Builder",
+    timeline: "Apr – Nov 2026",
+    icon: LayoutTemplate,
+    description: "A free Figma plugin that inserts editable website sections, from navigation and heroes to pricing and forms, at desktop, tablet or mobile width.",
+    impact: "Cut the repetitive drawing of common page sections to a pick and a click, leaving the time for what is specific to the product.",
+    tags: ["Design Systems", "Figma Plugin"],
+    stack: ["JavaScript", "HTML", "CSS", "Figma Plugin API", "Claude Code"],
+    context: "Most pages are built from the same kinds of sections: a navigation bar, a hero, features, pricing, a footer. Redrawing them for every project is slow. Pattern Pilot set out to put a ready starting point for each one inside Figma.",
+    challenge: "Inserted patterns had to be real, editable layouts rather than flat pictures, work at three widths and be quick to choose from without a large library to set up.",
+    research: {
+      methods: [
+        "Grouping common web page sections into navigation, hero, content, forms and utility",
+        "Building every pattern at all three widths against a mock of the Figma API",
+        "Review of Figma's plugin publishing and review guidelines",
+      ],
+      summary: "Found that a pattern is only a good start if it is easy to change. Fixed layouts, unusual fonts and embedded images all get in the way.",
+    },
+    insights: [
+      {
+        title: "Editable beats polished",
+        description: "Every pattern uses Auto Layout, so it can be resized and restyled after insertion.",
+      },
+      {
+        title: "Choose by sight",
+        description: "Six previews per section are quicker to compare than a list of names.",
+      },
+      {
+        title: "Width is decided up front",
+        description: "Picking mobile, tablet or desktop first means the frame arrives at the right size.",
+      },
+    ],
+    designStrategy: [
+      {
+        heading: "Organize by section",
+        body: "A single dropdown covers 25 section types.",
+      },
+      {
+        heading: "Offer a focused choice",
+        body: "Six style variants for each, enough to compare without scrolling a large library.",
+      },
+      {
+        heading: "Insert without overlap",
+        body: "New frames are stacked below existing ones, then selected and zoomed into view.",
+      },
+      {
+        heading: "Use what is already there",
+        body: "Inter, built into Figma, and placeholder blocks for images.",
+      },
+      {
+        heading: "Keep it free and private",
+        body: "No account, no network requests and no tracking.",
+      },
+    ],
+    solution: {
+      summary: "A two-panel plugin: choose a section and width, preview six variants and insert the one that fits.",
+      highlights: [
+        "25 sections with six style variants each, 150 patterns",
+        "Desktop, tablet and mobile widths",
+        "Auto Layout frames that stay editable",
+        "Visual previews before inserting",
+        "Frames named by section and variant",
+        "No account or network access",
+      ],
+    },
+    designSystemThinking: [
+      {
+        label: "Components",
+        description: "Each section is a self-contained frame that can be combined into a full page.",
+      },
+      {
+        label: "Tokens",
+        description: "Shared widths, type family and a small set of preset colors across patterns.",
+      },
+      {
+        label: "Patterns",
+        description: "The same choose, preview and insert flow for all 25 sections.",
+      },
+      {
+        label: "Governance",
+        description: "Consistent frame naming, plain error messages and a manifest that declares no network access.",
+      },
+    ],
+    outcome: "Pattern Pilot is submitted to Figma Community as a free plugin and is under review. It runs locally with no network requests. Patterns use the Inter font and preset colors that are restyled after insertion.",
+    metrics: [
+      {
+        value: "150",
+        label: "Patterns",
+      },
+      {
+        value: "25",
+        label: "Section types",
+      },
+      {
+        value: "3",
+        label: "Widths",
+      },
+    ],
+    reflection: "Variety was easy to add; consistency across 150 patterns was the real work, especially making each one behave at three widths. Binding patterns to a file's own variables and styles would be the next step.",
+    gallery: [
+      {
+        src: "/case-studies/screenshots/pattern-pilot-ui-sections/01-hero.jpg",
+        alt: "Pattern Pilot cover showing hero, pricing, sign in and contact sections",
+        caption: "Ready-made sections for a whole page.",
+      },
+      {
+        src: "/case-studies/screenshots/pattern-pilot-ui-sections/02-browse.jpg",
+        alt: "Plugin panel previewing six pricing table variants",
+        caption: "Six variants to compare before inserting.",
+      },
+      {
+        src: "/case-studies/screenshots/pattern-pilot-ui-sections/03-sections.jpg",
+        alt: "Plugin panel with split image section variants",
+        caption: "25 sections from navigation to utility patterns.",
+      },
+      {
+        src: "/case-studies/screenshots/pattern-pilot-ui-sections/04-widths.jpg",
+        alt: "Plugin panel with tablet width selected and sign in variants",
+        caption: "Desktop, tablet or mobile width.",
       },
     ],
   },
