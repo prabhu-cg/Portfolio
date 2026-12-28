@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { handleTabKeys } from "@/lib/tabs";
@@ -8,6 +9,7 @@ export interface SegmentedControlOption<T extends string> {
   label: string;
   value: T;
   count?: number;
+  icon?: ReactNode;
 }
 
 interface SegmentedControlProps<T extends string> {
@@ -66,6 +68,7 @@ export function SegmentedControl<T extends string>({
               />
             )}
             <span className="relative z-10 inline-flex items-center gap-1.5">
+              {option.icon}
               {option.label}
               {typeof option.count === "number" && (
                 <span

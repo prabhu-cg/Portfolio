@@ -2,8 +2,8 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
-import { PackagePlus } from "lucide-react";
-import { ProjectCard } from "@/components/ProjectCard";
+import { LayoutGrid, List, PackagePlus } from "lucide-react";
+import { ProjectCard, type ProjectView } from "@/components/ProjectCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { UnderlineTabs } from "@/components/ui/UnderlineTabs";
 import { staggerChildren, viewportOnce, fadeUp } from "@/lib/motion";
@@ -14,12 +14,38 @@ import {
   type ProjectCategory,
   type SideProjectCategory,
 } from "@/content/projects";
+import { cn } from "@/lib/utils";
 
 const emptyStateCopy: Record<string, string> = {
   Applications: "More applications coming soon.",
   Tools: "More tools coming soon.",
   Plugins: "More plugins coming soon.",
   Enterprise: "More projects coming soon.",
+};
+
+const viewKey = "projects-view";
+const viewListeners = new Set<() => void>();
+// Held in memory too, so switching still works when storage is blocked.
+let chosenView: ProjectView | null = null;
+
+const subscribeToView = (listener: () => void) => {
+  viewListeners.add(listener);
+  return () => viewListeners.delete(listener);
+};
+const readView = (): ProjectView => {
+  if (chosenView) return chosenView;
+  try {
+    return window.localStorage.getItem(viewKey) === "list" ? "list" : "grid";
+  } catch {
+    return "grid";
+  }
+};
+const saveView = (view: ProjectView) => {
+  chosenView = view;
+  try {
+    window.localStorage.setItem(viewKey, view);
+  } catch {}
+  viewListeners.forEach((listener) => listener());
 };
 
 function syncTab(tab: string) {
@@ -36,6 +62,7 @@ export function ProjectGrid() {
   const urlTab = useSyncExternalStore(subscribeToUrl, readTab, () => "");
   const [picked, setPicked] = useState<string | null>(null);
   const tab = picked ?? urlTab;
+  const view = useSyncExternalStore(subscribeToView, readView, (): ProjectView => "grid");
 
   const subcategory: SideProjectCategory =
     sideProjectCategories.find((value) => value.toLowerCase() === tab) ?? "Applications";
@@ -95,27 +122,50 @@ export function ProjectGrid() {
           onChange={selectCategory}
         />
 
-        {isSideProjects && (
-          <UnderlineTabs
-            layoutId="side-project-subcategory"
-            aria-label="Side project type"
-            options={sideProjectCategories.map((value) => ({ label: value, value, count: subcategoryCounts[value] }))}
-            value={subcategory}
-            onChange={selectSubcategory}
+        <div
+          className={cn(
+            "flex flex-wrap items-center justify-end gap-x-6 gap-y-3",
+            isSideProjects && "sm:border-b sm:border-border"
+          )}
+        >
+          {isSideProjects && (
+            <div className="w-full sm:mr-auto sm:-mb-px sm:w-auto">
+              <UnderlineTabs
+                layoutId="side-project-subcategory"
+                aria-label="Side project type"
+                options={sideProjectCategories.map((value) => ({ label: value, value, count: subcategoryCounts[value] }))}
+                value={subcategory}
+                onChange={selectSubcategory}
+              />
+            </div>
+          )}
+          <SegmentedControl<ProjectView>
+            layoutId="project-view"
+            aria-label="Project layout"
+            size="sm"
+            className={cn(isSideProjects && "sm:mb-2")}
+            options={[
+              { label: "Grid", value: "grid", icon: <LayoutGrid className="size-3.5" aria-hidden="true" /> },
+              { label: "List", value: "list", icon: <List className="size-3.5" aria-hidden="true" /> },
+            ]}
+            value={view}
+            onChange={saveView}
           />
-        )}
+        </div>
       </motion.div>
 
       <motion.div
-        key={isSideProjects ? `Side Projects-${subcategory}` : "Enterprise"}
+        key={`${isSideProjects ? `Side Projects-${subcategory}` : "Enterprise"}-${view}`}
         initial="hidden"
         animate="visible"
         variants={staggerChildren(0.06)}
       >
         {visibleProjects.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={view === "grid" ? "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" : "flex flex-col gap-3"}
+          >
             {visibleProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard key={project.slug} project={project} view={view} />
             ))}
           </div>
         ) : (
